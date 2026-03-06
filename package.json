@@ -1,0 +1,110 @@
+{
+  "name": "reson-algo-judge",
+  "displayName": "Reson's Algo Judge",
+  "description": "A personal VS Code extension for judging C++ algorithm solutions and generating Markdown reports.",
+  "version": "0.0.1",
+  "publisher": "resonxu",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:aiReview.reviewCurrentCppFile",
+    "onCommand:aiReview.setApiKey"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiReview.reviewCurrentCppFile",
+        "title": "Reson Judge: Judge Current C++ File",
+        "category": "Reson Judge",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "aiReview.setApiKey",
+        "title": "Reson Judge: Save API Key",
+        "category": "Reson Judge",
+        "icon": "$(key)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "aiReview.reviewCurrentCppFile",
+          "when": "editorLangId == cpp",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "aiReview.reviewCurrentCppFile",
+          "when": "resourceLangId == cpp",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "aiReview.reviewCurrentCppFile"
+        },
+        {
+          "command": "aiReview.setApiKey"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Reson Judge",
+      "properties": {
+        "aiReview.apiBaseUrl": {
+          "type": "string",
+          "default": "https://api.moonshot.cn/v1/chat/completions",
+          "description": "Chat completion endpoint used by the AI review request."
+        },
+        "aiReview.model": {
+          "type": "string",
+          "default": "moonshot-v1-8k",
+          "description": "Model name sent to the configured AI API."
+        },
+        "aiReview.timeoutMs": {
+          "type": "number",
+          "default": 60000,
+          "minimum": 1000,
+          "description": "Timeout in milliseconds for AI review requests."
+        },
+        "aiReview.outputLanguage": {
+          "type": "string",
+          "default": "zh-CN",
+          "description": "Language requested for the generated Markdown judgment."
+        },
+        "aiReview.skipOverwriteConfirm": {
+          "type": "boolean",
+          "default": false,
+          "description": "Skip confirmation before overwriting an existing Markdown review file."
+        }
+      }
+    }
+  },
+  "keywords": [
+    "algorithm",
+    "cpp",
+    "judge",
+    "moonshot",
+    "kimi"
+  ],
+  "scripts": {
+    "compile": "tsc -p ./tsconfig.json",
+    "watch": "tsc -w -p ./tsconfig.json",
+    "test": "npm run compile && node ./dist/test/run.js",
+    "vscode:prepublish": "npm run compile",
+    "package:vsix": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.10",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.9.3"
+  }
+}
