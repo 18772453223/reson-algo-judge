@@ -6,6 +6,14 @@
   "publisher": "resonxu",
   "license": "MIT",
   "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/18772453223/reson-algo-judge.git"
+  },
+  "homepage": "https://github.com/18772453223/reson-algo-judge#readme",
+  "bugs": {
+    "url": "https://github.com/18772453223/reson-algo-judge/issues"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
